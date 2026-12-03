@@ -1,0 +1,34 @@
+[title]
+mjfiltertitle=Filter
+mjblueprintpastetitle=Paste
+buildingmenutiledeletetooltitle=Delete
+
+[misc]
+mjmissingitems=Missing
+
+[item]
+buildmenublueprintitem=Blueprint Item
+
+[ui]
+buildingmenudeleteclickdelete=Delete
+buildingmenudeleteclickcancel=Cancel
+buildingmenumoveclickpick=Move
+buildingmenuclickrotate=Rotate
+buildingmenumoveclickmirrorx=Mirror X
+buildingmenumoveclickmirrory=Mirror Y
+buildingmenumoveclickcancel=Cancel
+mjclickpaste=Paste
+mjclickclose=Close
+buildingmenuclickplace=Place
+buildingmenuclickrotate=Rotate
+buildingmenuclickcancel=Cancel
+buildingmenutiledeleteclickdelete=Delete
+buildingmenutiledeleteclickcancel=Cancel
+mjblueprintpastebutton=Paste
+mjblueprintexportbutton=Export
+
+[itemtooltip]
+buildmenublueprintitemtip=Blueprint
+rclickinvopentip=Right Click to Learn
+
+
