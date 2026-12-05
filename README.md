@@ -45,7 +45,11 @@ Placing, deleting, moving and pasting are each a small request packet. The serve
 
 ### Reliable requests
 
-Each request carries an ID, and the client resends it every 1.2 seconds, up to five attempts, until the server acknowledges it. The server remembers the most recent request IDs per player and ignores repeats, so a resent request can never place an object or charge materials twice. The same pattern runs in the other direction for results the interface depends on: the blueprint list, move pickups, previews and recipe unlocks.
+This layer exists because of a real problem. The game's packet transfer had issues with blueprints above a certain size: on dedicated servers, the larger the packet, the less likely it was to arrive, and a blueprint sometimes had to be saved 5 to 10 times before the server finally received it. The embedded preview screenshot was the main cause, but a large enough blueprint could run into it even without one.
+
+So each request carries an ID, and the client resends it every 1.2 seconds, up to five attempts, until the server acknowledges it. The server remembers the most recent request IDs per player and ignores repeats, so a resent request can never place an object or charge materials twice. The same pattern runs in the other direction for results the interface depends on: the blueprint list, move pickups, previews and recipe unlocks.
+
+The blueprint script and its preview image also travel separately. The script is sent and acknowledged first, and the much larger preview follows as its own acknowledged upload, so a lost preview can never cost you the blueprint itself. If the preview never gets through, the blueprint is kept and the preview stays available on your own device.
 
 ```mermaid
 sequenceDiagram
