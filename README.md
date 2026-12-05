@@ -51,6 +51,8 @@ So each request carries an ID, and the client resends it every 1.2 seconds, up t
 
 The blueprint script and its preview image also travel separately. The script is sent and acknowledged first, and the much larger preview follows as its own acknowledged upload, so a lost preview can never cost you the blueprint itself. If the preview never gets through, the blueprint is kept and the preview stays available on your own device.
 
+This way, even if the preview image sync fails, the user would only notice it after launching the game on a different device or reinstalling the game after completely deleting it and all the data, as otherwise the local backup version takes precedence.
+
 ```mermaid
 sequenceDiagram
     participant Client
